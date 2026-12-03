@@ -10,6 +10,8 @@ HarmonySpektraLab 基于什么、改了什么、什么时候改的。
 ## 1. 这是什么
 
 **HarmonySpektraLab** 是 **SpektraLab** 的 HarmonyOS NEXT 移植版。
+它发布为应用 **SpektraDark**（包名 `com.spektradark.app`），源码即本仓库
+（`harmony-spektralab`）。
 
 SpektraLab 是一个胶片模拟暗房，它的引擎是 **spektrafilm** 的 C++ 重写。
 本应用把那个引擎编译到 HarmonyOS（arm64），并用 ArkUI/ArkTS 重写了整个界面。

@@ -1,7 +1,10 @@
-# 银盐 · Silver Halide
+# SpektraDark
 
-HarmonyOS NEXT 上的光谱胶片暗房。把光送进胶片的染料层，再透过相纸显影 —— 
-不是 LUT 滤镜，是一条真实的物理光路。
+HarmonyOS NEXT 上的光谱胶片暗房 —— 银盐工艺的数字实现。把光送进胶片的染料层，
+再透过相纸显影：不是 LUT 滤镜，是一条真实的物理光路。
+
+应用名 **SpektraDark**，包名 `com.spektradark.app`。本仓库是它的完整源码
+（工程目录名沿用 `HarmonySpektraLab`）。
 
 > **基于开源项目 [SpektraLab](https://github.com/JamesQiu2005/SpektraLab)（非官方移植）。**
 > 引擎与胶片/相纸数据来自 SpektraLab（GPL-3.0-or-later），其上游是
