@@ -1,0 +1,49 @@
+{
+  "apiType": "stageMode",
+  "buildOption": {
+    "externalNativeOptions": {
+      "path": "./src/main/cpp/CMakeLists.txt",
+      "arguments": "-DSPK_BUILD_NAPI=ON",
+      "cppFlags": "-O2 -fexceptions",
+      // 两个 ABI 各有用途，缺一不可：
+      //   arm64-v8a -- 真机（MatePad Air / 华为电脑 2in1）。引擎只能在这里跑出画。
+      //   x86_64    -- DevEco 的电脑模拟器。注意它**只能看界面布局**：
+      //                模拟器的 Vulkan 过不了引擎的数学自检（fma 残差既非精确、
+      //                也非全零），createEngine 直接失败，载入照片不会有画面。
+      //                这是模拟器 GPU 的限制，不是工程配置问题，真机不受影响。
+      // 多一个 ABI 让 HAP 大约 +2 MB，安装时按设备架构只落地对应的一份。
+      "abiFilters": [
+        "arm64-v8a",
+        "x86_64"
+      ]
+    },
+    "resOptions": {
+      "copyCodeResource": {
+        "enable": false
+      }
+    }
+  },
+  "buildOptionSet": [
+    {
+      "name": "release",
+      "arkOptions": {
+        "obfuscation": {
+          "ruleOptions": {
+            "enable": false,
+            "files": [
+              "./obfuscation-rules.txt"
+            ]
+          }
+        }
+      }
+    },
+  ],
+  "targets": [
+    {
+      "name": "default"
+    },
+    {
+      "name": "ohosTest",
+    }
+  ]
+}

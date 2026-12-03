@@ -1,0 +1,22 @@
+# 换行统一为 LF。
+#
+# 为什么必须钉死：`entry/src/main/cpp/engine/` 是上游 SpektraLab 的镜像，
+# NOTICE.md 里声明了「include/ 与上游逐字节相同」。本机 core.autocrlf=true，
+# 不钉的话检出时会把 LF 改写成 CRLF，那个声明就不再成立，跟上游 diff 也会
+# 变成整文件差异 —— 对一个 GPL 派生项目来说，"改了什么"必须一眼能看清。
+* text=auto eol=lf
+
+# 明确按二进制处理，不做任何换行或编码转换
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.webp   binary
+*.spv    binary
+*.bin    binary
+*.lut3d  binary
+*.cam16  binary
+*.icc    binary
+*.p12    binary
+*.cer    binary
+*.p7b    binary
+*.har    binary

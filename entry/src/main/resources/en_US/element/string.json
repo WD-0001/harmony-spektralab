@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Spectral film simulation"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "A darkroom: light through film, printed on paper"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Silver Halide"
+    }
+  ]
+}

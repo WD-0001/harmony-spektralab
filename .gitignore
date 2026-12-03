@@ -1,0 +1,86 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+
+# ---- 签名材料：绝不可提交 ----
+# 根目录这份 build-profile.json5 里的 signingConfigs 存着发布证书的
+# storePassword / keyPassword（DevEco 加密后的密文），以及 .p12/.cer/.p7b
+# 的绝对路径（路径里带着 Windows 用户名）。一旦推到公开仓库就是永久泄露。
+# 新同事或换机器时，照 build-profile.example.json5 自己填一份。
+#
+# 注意只忽略根目录这一份：entry/build-profile.json5 是模块构建配置，
+# 里面没有密钥，必须留在仓库里，否则别人克隆下来编不了。
+/build-profile.json5
+
+# 证书文件本身也不许进仓库（放到仓库外，例如桌面或单独的私密目录）
+*.p12
+*.cer
+*.p7b
+*.csr
+*.jks
+*.keystore
+
+# ---- 开发期调试产物：不进仓库 ----
+# 布局 dump（l*.json / lay*.json / p*.json / q*.json，每个 100+ KB）和
+# 测试渲染图（*.jpeg / *.png）。都是本地量尺寸、对像素用的中间文件，
+# 和源码无关；本仓库要以 GPL-3.0 公开，更不该把这些一起推上去。
+/l*.json
+/lay*.json
+/p[0-9]*.json
+/q[0-9]*.json
+/*.jpeg
+/*.png
+/build-profile.json5.bak-*
+
+# ---- 内部交接文档：不上传 ----
+# UI-HANDOFF.md 是写给"下一个 AI 或下一个人"的交接提示词，里面有：
+#   * 平板真机序列号（设备标识，不该公开）
+#   * 本机绝对路径（暴露目录结构与账号命名习惯）
+#   * 显卡型号
+#   * 对本地逐日工作记录的引用
+# 这些和源码无关，对读仓库的人也没有价值。留在本地即可。
+#
+# 注：具体值不写在这里 —— 本文件本身要提交，写进来等于没排除。
+/UI-HANDOFF.md
+
+# ---- 兜底：凡是可能装凭据的文件类型，一律不进仓库 ----
+# 这些现在都不存在，写在这里是为了「以后不小心加了也不会漏出去」。
+# 少一条忽略规则 = 一次永久泄露，成本不对称，所以宁可宽一点。
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+secrets.json
+*secret*.json
+*credential*.json
+token.json
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 签名/证书目录（哪怕以后新建一个文件夹放它们）
+/signing/
+/cert/
+/certs/
+/keys/
+
+# ---- 只在本机有用的脚本 ----
+# tools/shot.sh 是模拟器截图助手，写死了本机 DevEco 安装路径和 _shots/ 目录，
+# 克隆下来也跑不通。真正的构建脚本将来放进 tools/ 时不要被这条挡住。
+/tools/shot.sh

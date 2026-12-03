@@ -1,0 +1,87 @@
+{
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    "deviceTypes": [
+      "phone",
+      "tablet",
+      "2in1"
+    ],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    // 相机权限。
+    //
+    // 光有 string.json 里的文案不够 —— 不在这里声明，运行时
+    // abilityAccessCtrl.requestPermissionsFromUser() 直接返回失败，
+    // CameraView.ensurePermission() 走 false 分支，取景器永远停在
+    // "需要相机权限才能拍照"。声明 + 运行时申请，两件事都要做。
+    //
+    // 只申请 CAMERA，不申请相册读写：照片落在 cacheDir，靠 importUris
+    // 走应用沙箱内部路径，全程不出设备，也不碰用户图库。
+    // when: "inuse" 表示仅前台使用时有效，后台不给。
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.CAMERA",
+        "reason": "$string:camera_reason",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:EntryAbility_desc",
+        "icon": "$media:layered_image",
+        "label": "$string:EntryAbility_label",
+        // 这里**故意不写** orientation。
+        //
+        // 原因：`orientation` 是 ability 级配置，对全部 deviceTypes 一视同仁。
+        // 平板要锁横屏（三栏布局要 1150vp 以上才展开，竖屏下挤成一条），
+        // 而手机必须竖屏 —— 同一个字段满足不了两边，写死哪一边都是错的。
+        //
+        // 所以方向改成运行时控制，见 EntryAbility.applyOrientation()：
+        //   手机    → PORTRAIT（竖屏为主，进全屏看图时再放开）
+        //   平板    → AUTO_ROTATION_LANDSCAPE（锁横屏，但允许 180° 翻转）
+        //   2in1    → 不设，电脑是自由窗口，没有"横竖屏"这回事
+        //
+        // 不写这个字段时系统默认跟随传感器，但 applyOrientation() 在
+        // onWindowStageCreate 里就会覆盖掉，用户看不到中间态。
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true,
+        "skills": [
+          {
+            "entities": [
+              "entity.system.home"
+            ],
+            "actions": [
+              "ohos.want.action.home"
+            ]
+          }
+        ]
+      }
+    ],
+    "extensionAbilities": [
+      {
+        "name": "EntryBackupAbility",
+        "srcEntry": "./ets/entrybackupability/EntryBackupAbility.ets",
+        "type": "backup",
+        "exported": false,
+        "metadata": [
+          {
+            "name": "ohos.extension.backup",
+            "resource": "$profile:backup_config"
+          }
+        ],
+      }
+    ]
+  }
+}

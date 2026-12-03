@@ -1,0 +1,81 @@
+// 模板：把这份复制成 build-profile.json5，再把下面六处换成你自己的值。
+//
+// 为什么要这么做：真正的 build-profile.json5 里存着发布证书的密码，
+// 已在 .gitignore 里被排除。直接把它传上仓库等于把印章和密码一起公开。
+//
+// 换机器 / 新同事接手时的步骤：
+//   1. cp build-profile.example.json5 build-profile.json5
+//   2. 填下面 material 里的六项
+//   3. 或者在 DevEco 里打开 File > Project Structure > 签名配置 填一遍，
+//      DevEco 会自己把这个文件重写好（推荐，不容易填错字段）
+//
+// 三个证书文件从哪来：
+//   .p12  —— 本地生成（Build > 生成私钥和证书请求文件），生成时就设了密码
+//   .cer  —— AGC「证书、APP ID 和 Profile」申请「发布证书」后下载
+//   .p7b  —— AGC「我的应用 > 签名信息」新建「发布」类型 Profile 后下载
+//
+// 怎么确认证书是发布版而不是调试版：
+//   openssl x509 -in xxx.cer -noout -subject
+//   发布证书的 CN 结尾是 ,Release，调试证书是 ,Development
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          // 密钥库：路径照抄，注意用正斜杠，别用反斜杠
+          "storeFile": "C:/path/to/your.p12",
+          "storePassword": "改成你的密钥库密码",
+          // 别名可以从 p12 里读出来：
+          //   openssl pkcs12 -in your.p12 -info -noout -passin pass:你的密码
+          //   或者在 DevEco 的签名配置里看「密钥别名」那一栏
+          "keyAlias": "改成你的密钥别名",
+          "keyPassword": "通常和密钥库密码相同",
+          "signAlg": "SHA256withECDSA",
+          // 发布 Profile：必须和上面的包名绑定，否则签名工具会报错
+          "profile": "C:/path/to/your-release.p7b",
+          // 发布证书
+          "certpath": "C:/path/to/your-release.cer"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.1.1(24)",
+        "compatibleSdkVersion": "6.1.1(24)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

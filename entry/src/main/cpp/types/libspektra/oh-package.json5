@@ -1,0 +1,6 @@
+{
+  "name": "libspektra.so",
+  "types": "./index.d.ts",
+  "version": "1.0.0",
+  "description": "SpektraLab 引擎的 NAPI 桥（GPL-3.0-or-later）"
+}

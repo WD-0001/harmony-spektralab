@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "光谱胶片模拟"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "把光送进胶片，再印到相纸上的暗房"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "SpektraDark"
+    },
+    {
+      "name": "camera_reason",
+      "value": "拍摄照片后在本机显影，照片不会上传"
+    }
+  ]
+}
