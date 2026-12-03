@@ -3,7 +3,7 @@
 HarmonyOS NEXT 上的光谱胶片暗房。把光送进胶片的染料层，再透过相纸显影 —— 
 不是 LUT 滤镜，是一条真实的物理光路。
 
-> **基于开源项目 [SpektraLab](https://github.com/…)（非官方移植）。**
+> **基于开源项目 [SpektraLab](https://github.com/JamesQiu2005/SpektraLab)（非官方移植）。**
 > 引擎与胶片/相纸数据来自 SpektraLab（GPL-3.0-or-later），其上游是
 > [spektrafilm](https://github.com/andreavolpato/spektrafilm)（Andrea Volpato）。
 > 本项目与上述项目均无隶属关系，也不代表其认可。

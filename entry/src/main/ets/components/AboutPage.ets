@@ -31,12 +31,12 @@ const AB_RULE: string = '#3a3b39';
 const AB_WARN: string = '#e0a03a';
 
 /**
- * 源码仓库地址。
+ * 源码仓库地址（GPL-3.0 §6 要求的「对应源代码」入口）。
  *
- * ⚠️ 上架前必须填成真实地址，并同步改根目录 `NOTICE.md` 第 5 节。
+ * 改这里时同步改根目录 `NOTICE.md` 第 5 节和 `README.md` 的链接。
  * 留空时页面会明确显示「尚未填写」—— 不伪装成已合规。
  */
-const SOURCE_URL: string = '';
+const SOURCE_URL: string = 'https://github.com/WD-0001/harmony-spektralab';
 
 // 随包分发的许可证原件（相对 rawfile 根）。
 const DOC_GPL: string = 'engine/Licenses/GPL-3.0.txt';

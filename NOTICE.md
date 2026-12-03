@@ -110,10 +110,13 @@ HarmonySpektraLab      本应用                 GPL-3.0-or-later
 
 本应用的完整对应源代码（Corresponding Source，GPL-3.0 §1）位于：
 
-> **`<待填写：仓库地址>`**
+> **<https://github.com/WD-0001/harmony-spektralab>**
 
-上架前必须填入真实地址，并同步更新应用内「关于与开源许可」页面的
-`SOURCE_URL` 常量（`entry/src/main/ets/components/AboutPage.ets`）。
+应用内「关于与开源许可」页面「源代码」一栏显示同一地址，点击可复制。
+
+该仓库包含构建本应用所需的全部源码：ArkTS 界面、NAPI 桥、`CMakeLists.txt`、
+引擎源码（`entry/src/main/cpp/engine/`）、构建脚本与全部随包资源。
+不包含签名证书、密钥、设备标识等与本作品源代码无关的私有材料。
 
 ## 6. 如何构建
 
