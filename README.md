@@ -61,20 +61,42 @@ Maleoon / Mali / Adreno GPU
 **模拟器不支持 Vulkan，跑不起来。**
 
 ```bash
-# 一条命令：同步引擎 → 编译 34 个着色器 → 同步烘焙数据 → 打包
-bash tools/build_hap.sh
+# 1. 生成签名配置（仓库里没有这个文件，它存着证书密码）
+cp build-profile.example.json5 build-profile.json5
+#    填 material 里的六项，或在 DevEco 里 Project Structure > 签名配置 填一遍
+
+# 2. 打包
+bash tools/build.sh            # debug HAP，装到设备上看效果
+bash tools/build.sh release    # release APP（.app），上架用
 ```
 
-或在 DevEco 里打开本目录直接 Run（需在 Project Structure 里勾选自动签名）。
+`DEVECO_HOME` 用来指定 DevEco Studio 的安装目录；也可以把路径写进仓库根目录的
+`.deveco-home`（一行，该文件不进仓库），不设则按常见安装路径猜。
+
+**克隆下来就能编译。** 仓库里已经带了编译所需的一切：引擎源码
+（`entry/src/main/cpp/engine/`）、34 个预编译 SPIR-V（`rawfile/engine/vulkan/`）、
+24 MB 烘焙数据与 34 个胶片/相纸 profile（`rawfile/engine/`）。
+不需要上游 SpektraLab 源码，也不需要跑下面任何同步脚本。
+
+只有想**跟进上游新版本**时才需要另外 clone 一份
+[SpektraLab](https://github.com/JamesQiu2005/SpektraLab)，然后：
+
+```bash
+SPEKTRA_UPSTREAM=/path/to/SpektraLab bash tools/sync_upstream.sh
+```
 
 单独步骤：
 
-| 脚本 | 作用 |
-|---|---|
-| `tools/sync_engine.sh` | 从 `SpektraLab-main/engine` 镜像源码并打补丁 |
-| `tools/build_shaders.sh` | 34 个 GLSL 计算着色器 → SPIR-V（用 DevEco 自带 glslang） |
-| `tools/sync_resources.sh` | 24 MB 烘焙数据 + 许可证文本进 rawfile |
-| `tools/build_hap.sh` | 上面三步 + hvigor 打包 |
+| 脚本 | 作用 | 需要上游 |
+|---|---|---|
+| `tools/build.sh` | hvigor 打包（唯一构建入口） | 否 |
+| `tools/apply_patches.py` | 补丁清单本身，由 `sync_engine.sh` 调用 | 否 |
+| `tools/sync_engine.sh` | 镜像 `core`/`pipeline`/`gpu`/`include`/`volk` 并重放补丁 | 是 |
+| `tools/build_shaders.sh` | 34 个 GLSL 计算着色器 → SPIR-V（用 DevEco 自带 glslang） | 是 |
+| `tools/sync_resources.sh` | 烘焙数据 + profile + 许可证文本进 rawfile | 是 |
+| `tools/sync_upstream.sh` | 上面三个串起来 | 是 |
+
+细节见 [`tools/README.md`](tools/README.md)。
 
 ---
 
@@ -98,6 +120,11 @@ entry/src/main/
 └── resources/rawfile/
     ├── engine/                 24 MB 烘焙数据 + 34 个 .spv + 许可证
     └── sample/colorchart.jpg   示例图
+
+tools/                          构建与同步脚本，见 tools/README.md
+build-profile.example.json5     签名配置模板（复制成 build-profile.json5 后填）
+LICENSE                         GPL-3.0 全文，未修改
+NOTICE.md                       GPL-3.0 §5(a) 修改声明
 ```
 
 ---

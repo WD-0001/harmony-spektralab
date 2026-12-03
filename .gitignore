@@ -88,3 +88,8 @@ desktop.ini
 # ---- 本地临时目录 ----
 # .tmp/ 放解包验签的产物、外部 git 索引（审计用），都是本机中间物，不进仓库。
 /.tmp/
+
+# ---- 本机安装路径 ----
+# .deveco-home 里只有一行：DevEco Studio 的安装路径。
+# 各人机器不同，且属于本机信息，不公开。tools/build.sh 会读它。
+/.deveco-home
